@@ -1,0 +1,63 @@
+/* ==========================================================================
+   Saffron & Ember — Design Tokens
+   Warm editorial hospitality aesthetic for modern fire-kitchen dining.
+   ========================================================================== */
+
+:root {
+  /* Palette — Neutrals */
+  --bg: #faf7f2;
+  --bg-subtle: #f3ede4;
+  --surface: #ffffff;
+  --surface-elevated: #fffdf9;
+  --ink: #1a1614;
+  --ink-soft: #433b36;
+  --muted: #70665f;
+  --muted-light: #998f87;
+  --border: #e8dfd3;
+  --border-strong: #d6c9b8;
+
+  /* Palette — Brand & Accents */
+  --brand: #c86d2d;
+  --brand-hover: #a8561e;
+  --brand-soft: #fdf0e6;
+  --brand-ring: rgba(200, 109, 45, 0.22);
+
+  --olive: #2c4c3b;
+  --olive-hover: #213a2d;
+  --olive-soft: #e9f2ec;
+
+  --gold: #d49635;
+  --danger: #c0392b;
+  --danger-soft: #fdecea;
+  --warning: #b7791f;
+  --warning-soft: #fef6e4;
+  --info: #2563a6;
+  --info-soft: #eaf2fb;
+
+  /* Typography */
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Radii */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(26, 22, 20, 0.05);
+  --shadow-sm: 0 4px 14px rgba(26, 22, 20, 0.06);
+  --shadow-md: 0 12px 32px rgba(26, 22, 20, 0.09);
+  --shadow-lg: 0 24px 56px rgba(26, 22, 20, 0.14);
+
+  /* Layout */
+  --container-max: 1240px;
+  --nav-height: 74px;
+
+  /* Transitions */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 160ms var(--ease);
+  --t-base: 260ms var(--ease);
+}

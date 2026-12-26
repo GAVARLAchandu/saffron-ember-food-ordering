@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saffron &amp; Ember — Artisan Fire-Kitchen &amp; Delivery</title>
+  <meta name="description" content="Wood-fired flatbreads, slow-simmered curries, and charcoal starters crafted fresh daily and delivered warm to your door.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <header class="site-header" id="site-header"></header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-pill">
+            <span class="hero-pill-dot"></span>
+            Kitchen open now &middot; Delivery in 30–40 min
+          </div>
+          <h1 class="hero-title">
+            Wood-fired craft,<br>
+            <em>delivered warm</em><br>
+            to your table.
+          </h1>
+          <p class="hero-desc">
+            Heirloom spices, 48-hour fermented flatbreads, and slow-simmered curries prepared fresh over glowing white-oak embers. Free delivery on orders over ₹499.
+          </p>
+          <div class="hero-cta">
+            <a href="menu.html" class="btn btn-primary btn-lg">Explore Full Menu</a>
+            <a href="#featured" class="btn btn-outline btn-lg">Chef's Signatures</a>
+          </div>
+          <div class="hero-stats">
+            <div>
+              <div class="hero-stat-value">4.9 ★</div>
+              <div class="hero-stat-label">Guest Rating</div>
+            </div>
+            <div>
+              <div class="hero-stat-value">32 min</div>
+              <div class="hero-stat-label">Avg. Delivery Time</div>
+            </div>
+            <div>
+              <div class="hero-stat-value">100%</div>
+              <div class="hero-stat-label">Fresh Whole Spices</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-image-frame">
+            <img
+              src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=1100&q=85"
+              alt="Saffron Butter Chicken and wood-fired artisan breads"
+            >
+          </div>
+          <div class="hero-float-card">
+            <div class="hero-float-icon">🔥</div>
+            <div>
+              <div style="font-weight:700;font-size:0.9rem;">Saffron Butter Chicken</div>
+              <div style="font-size:0.78rem;color:var(--muted);">Most ordered tonight &middot; ₹429</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">Curated Chapters</div>
+            <h2 class="section-title">Browse by Category</h2>
+            <p class="section-subtitle">From blistered stone-oven flatbreads to comforting 24-hour simmered lentils.</p>
+          </div>
+          <a href="menu.html" class="btn btn-outline">View All Dishes →</a>
+        </div>
+        <div id="api-status-banner"></div>
+        <div class="category-grid" id="home-categories"></div>
+      </div>
+    </section>
+
+    <!-- Featured Dishes -->
+    <section class="section section-alt" id="featured">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">From the Hearth</div>
+            <h2 class="section-title">Chef's Signature Dishes</h2>
+            <p class="section-subtitle">Guest favorites cooked to order with locally sourced produce and house-ground masalas.</p>
+          </div>
+          <a href="menu.html?sort=featured" class="btn btn-primary">Order Now →</a>
+        </div>
+        <div class="product-grid" id="home-featured"></div>
+      </div>
+    </section>
+
+    <!-- Hospitality Pillars -->
+    <section class="section">
+      <div class="container">
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">🌿</div>
+            <h3>Farm-Fresh Ingredients</h3>
+            <p>Seasonal produce, organic dairy, and whole spices roasted and stone-ground every morning.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🛡️</div>
+            <h3>Transparent Pricing</h3>
+            <p>Every tax, delivery fee, and subtotal is calculated server-side with zero surprise markups.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">📦</div>
+            <h3>Insulated Hot Delivery</h3>
+            <p>Temperature-locked packaging keeps flatbreads crisp and curries piping hot to your doorstep.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">⏱️</div>
+            <h3>Live Order Tracking</h3>
+            <p>Follow every step from kitchen confirmation and hearth prep right through to delivery.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <!-- Product Detail Modal -->
+  <div class="modal-backdrop" id="product-modal" aria-hidden="true"></div>
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — Saffron &amp; Ember</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <header class="site-header" id="site-header"></header>
+
+  <main class="auth-shell">
+    <div class="auth-visual">
+      <img
+        src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=1200&q=80"
+        alt="Warm spice dishes served fresh"
+      >
+      <div class="auth-visual-content">
+        <div class="eyebrow" style="color:#f4b282;">Welcome Back</div>
+        <h2>Dinner is just a few clicks away.</h2>
+        <p>Sign in to access saved addresses, track active deliveries in real time, and reorder your signature favorites.</p>
+      </div>
+    </div>
+
+    <div class="auth-panel">
+      <div class="auth-card">
+        <h1>Sign In</h1>
+        <p class="subtitle">Use your Saffron &amp; Ember customer or administrator account.</p>
+
+        <div id="login-alert" style="margin-bottom:1rem;"></div>
+
+        <form id="login-form" class="auth-form">
+          <div class="field">
+            <label for="login-email">Email Address</label>
+            <input id="login-email" class="input" type="email" required autocomplete="email" placeholder="you@example.com">
+          </div>
+          <div class="field">
+            <label for="login-password">Password</label>
+            <input id="login-password" class="input" type="password" required autocomplete="current-password" placeholder="Enter your password">
+          </div>
+          <button type="submit" class="btn btn-primary btn-block btn-lg" id="login-submit">
+            Sign In
+          </button>
+        </form>
+
+        <p style="text-align:center;font-size:0.88rem;color:var(--muted);margin-top:1.4rem;">
+          New to Saffron &amp; Ember?
+          <a href="register.html" style="color:var(--brand);font-weight:700;">Create an account</a>
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/cart.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      UI.renderHeader("login");
+      Cart.updateBadge();
+      if (Auth.isAuthenticated()) {
+        const next = new URLSearchParams(window.location.search).get("next");
+        const user = Auth.getUser();
+        window.location.href = next || (user?.role === "admin" ? "admin.html" : "orders.html");
+        return;
+      }
+
+      const form = document.getElementById("login-form");
+      const alertBox = document.getElementById("login-alert");
+      const btn = document.getElementById("login-submit");
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        alertBox.innerHTML = "";
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner"></span> Signing in...';
+
+        try {
+          const email = document.getElementById("login-email").value.trim();
+          const password = document.getElementById("login-password").value;
+          const session = await Auth.login(email, password);
+          UI.toast(`Welcome back, ${session.user.full_name}!`, "success");
+          const next = new URLSearchParams(window.location.search).get("next");
+          setTimeout(() => {
+            if (next && !next.startsWith("http")) {
+              window.location.href = next;
+            } else {
+              window.location.href = session.user.role === "admin" ? "admin.html" : "orders.html";
+            }
+          }, 350);
+        } catch (err) {
+          alertBox.innerHTML = `<div class="form-error">${UI.escapeHtml(err.message)}</div>`;
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Sign In";
+        }
+      });
+    });
+  </script>
+</body>
+</html>

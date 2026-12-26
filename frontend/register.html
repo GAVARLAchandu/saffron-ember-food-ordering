@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account — Saffron &amp; Ember</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <header class="site-header" id="site-header"></header>
+
+  <main class="auth-shell">
+    <div class="auth-visual">
+      <img
+        src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1200&q=80"
+        alt="Wood-fired artisan flatbread"
+      >
+      <div class="auth-visual-content">
+        <div class="eyebrow" style="color:#f4b282;">Join the Table</div>
+        <h2>Fresh flavours, effortlessly ordered.</h2>
+        <p>Create your account to save addresses, check out faster, and receive live kitchen updates on every order.</p>
+      </div>
+    </div>
+
+    <div class="auth-panel">
+      <div class="auth-card">
+        <h1>Create Account</h1>
+        <p class="subtitle">Start ordering from Saffron &amp; Ember in under a minute.</p>
+
+        <div id="register-alert" style="margin-bottom:1rem;"></div>
+
+        <form id="register-form" class="auth-form">
+          <div class="field">
+            <label for="reg-name">Full Name</label>
+            <input id="reg-name" class="input" type="text" required minlength="2" placeholder="Aarav Sharma">
+          </div>
+          <div class="field">
+            <label for="reg-email">Email Address</label>
+            <input id="reg-email" class="input" type="email" required autocomplete="email" placeholder="you@example.com">
+          </div>
+          <div class="field">
+            <label for="reg-phone">Phone Number</label>
+            <input id="reg-phone" class="input" type="tel" minlength="7" maxlength="20" placeholder="+91 98765 43210">
+          </div>
+          <div class="field">
+            <label for="reg-password">Password</label>
+            <input id="reg-password" class="input" type="password" required minlength="8" autocomplete="new-password" placeholder="Minimum 8 characters">
+            <span class="form-hint">Use at least 8 characters.</span>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block btn-lg" id="register-submit">
+            Create Account
+          </button>
+        </form>
+
+        <p style="text-align:center;font-size:0.88rem;color:var(--muted);margin-top:1.4rem;">
+          Already have an account?
+          <a href="login.html" style="color:var(--brand);font-weight:700;">Sign in</a>
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/cart.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      UI.renderHeader("register");
+      Cart.updateBadge();
+
+      const form = document.getElementById("register-form");
+      const alertBox = document.getElementById("register-alert");
+      const btn = document.getElementById("register-submit");
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        alertBox.innerHTML = "";
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner"></span> Creating account...';
+
+        try {
+          const res = await Auth.register({
+            full_name: document.getElementById("reg-name").value.trim(),
+            email: document.getElementById("reg-email").value.trim(),
+            phone: document.getElementById("reg-phone").value.trim() || null,
+            password: document.getElementById("reg-password").value,
+          });
+          if (res.requires_email_confirmation) {
+            alertBox.innerHTML = `<div class="form-success">${UI.escapeHtml(res.message || "Please check your email to confirm your account.")}</div>`;
+            form.reset();
+          } else {
+            UI.toast("Account created! Welcome to Saffron & Ember.", "success");
+            setTimeout(() => { window.location.href = "menu.html"; }, 450);
+          }
+        } catch (err) {
+          alertBox.innerHTML = `<div class="form-error">${UI.escapeHtml(err.message)}</div>`;
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Create Account";
+        }
+      });
+    });
+  </script>
+</body>
+</html>
