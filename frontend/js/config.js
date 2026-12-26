@@ -11,11 +11,18 @@
     window.location.hostname === "localhost" ||
     window.location.hostname === "127.0.0.1";
 
+  const isSameOriginTunnel =
+    window.location.hostname.endsWith(".trycloudflare.com") ||
+    window.location.hostname.endsWith(".loca.lt") ||
+    window.location.hostname.endsWith(".ngrok-free.app");
+
   // After deploying FastAPI to Render, replace the production URL below
   // with your live Render URL (e.g. "https://saffron-ember-api.onrender.com").
   const defaultApiOrigin = isLocal
     ? "http://127.0.0.1:8000"
-    : "https://YOUR-RENDER-BACKEND.onrender.com";
+    : isSameOriginTunnel
+      ? ""
+      : "https://YOUR-RENDER-BACKEND.onrender.com";
 
   window.APP_CONFIG = {
     BRAND_NAME: "Saffron & Ember",
