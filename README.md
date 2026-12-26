@@ -197,6 +197,6 @@ Tests verify:
 *(Alternatively, `vercel.json` is also included if you ever prefer deploying the frontend on Vercel.)*
 
 ### Live Deployment URLs
-- **Frontend (Netlify):** `https://YOUR-SITE.netlify.app` *(update after Netlify deploy)*
+- **Frontend (Netlify):** https://saffron-ember-food-ordering.netlify.app
 - **Backend API (Render):** https://saffron-ember-food-ordering.onrender.com
 - **API Docs (Swagger):** https://saffron-ember-food-ordering.onrender.com/docs

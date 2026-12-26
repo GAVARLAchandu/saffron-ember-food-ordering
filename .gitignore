@@ -35,5 +35,6 @@ logs/
 tmp/
 *.tmp
 
-# Node (if any tooling added later)
+# Node / Netlify
 node_modules/
+.netlify/
