@@ -57,12 +57,25 @@ class Settings(BaseSettings):
 
     @property
     def cors_origins(self) -> List[str]:
-        origins = [
-            o.strip().rstrip("/")
+        raw_origins = [
+            o.strip().strip('"').strip("'").rstrip("/")
             for o in self.allowed_origins.split(",")
-            if o.strip()
+            if o.strip().strip('"').strip("'")
         ]
-        return origins or ["http://localhost:5500"]
+        # Ensure the official production Netlify frontend and local dev origins
+        # are always allowed even if ALLOWED_ORIGINS on Render is unset or stale.
+        required_origins = [
+            "https://saffron-ember-food-ordering.netlify.app",
+            "http://127.0.0.1:5500",
+            "http://localhost:5500",
+        ]
+        seen = set()
+        origins: List[str] = []
+        for origin in [*raw_origins, *required_origins]:
+            if origin and origin not in seen:
+                seen.add(origin)
+                origins.append(origin)
+        return origins
 
     @property
     def supabase_configured(self) -> bool:
