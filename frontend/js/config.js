@@ -23,7 +23,7 @@
     ? "http://127.0.0.1:8000"
     : isSameOriginTunnel
       ? ""
-      : "https://YOUR-RENDER-BACKEND.onrender.com";
+      : "https://saffron-ember-food-ordering.onrender.com";
 
   window.APP_CONFIG = {
     BRAND_NAME: "Saffron & Ember",
