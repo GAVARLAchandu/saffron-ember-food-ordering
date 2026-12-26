@@ -82,9 +82,16 @@ async def validation_exception_handler(request: Request, exc: RequestValidationE
 async def unhandled_exception_handler(request: Request, exc: Exception) -> JSONResponse:
     logger.exception("Unhandled error during %s %s", request.method, request.url.path)
     detail: Any = str(exc) if settings.debug else "An unexpected server error occurred."
+    headers: dict[str, str] = {}
+    origin = request.headers.get("origin")
+    if origin and (origin in settings.cors_origins or "*" in settings.cors_origins):
+        headers["Access-Control-Allow-Origin"] = origin
+        headers["Access-Control-Allow-Credentials"] = "true"
+        headers["Vary"] = "Origin"
     return JSONResponse(
         status_code=500,
         content={"error": "Internal server error", "detail": detail},
+        headers=headers,
     )
 
 

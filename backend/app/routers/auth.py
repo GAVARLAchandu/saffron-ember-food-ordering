@@ -63,13 +63,32 @@ def register(payload: RegisterRequest) -> AuthSessionOut:
             detail="Could not create account. Please try again.",
         )
 
+    # Supabase Auth returns a user with empty identities[] (no error) when an
+    # email is already registered (email enumeration protection). Return a clean
+    # 409 Conflict instead of attempting a duplicate profile insert.
+    identities = getattr(auth_user, "identities", None)
+    if identities is not None and len(identities) == 0:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="An account with this email address already exists. Please sign in instead.",
+        )
+
     # Ensure profile exists with full_name & phone even if trigger lagged
-    profile = _fetch_profile(
-        admin_client=admin_client,
-        user_id=str(auth_user.id),
-        fallback_email=str(payload.email),
-        full_name=payload.full_name,
-    )
+    try:
+        profile = _fetch_profile(
+            admin_client=admin_client,
+            user_id=str(auth_user.id),
+            fallback_email=str(payload.email),
+            full_name=payload.full_name,
+        )
+    except Exception as exc:
+        msg = str(exc).lower()
+        if "profiles_email_key" in msg or "23505" in msg or "duplicate key" in msg:
+            raise HTTPException(
+                status_code=status.HTTP_409_CONFLICT,
+                detail="An account with this email address already exists. Please sign in instead.",
+            ) from exc
+        raise
     if payload.phone and not profile.phone:
         updated = (
             admin_client.table("profiles")
