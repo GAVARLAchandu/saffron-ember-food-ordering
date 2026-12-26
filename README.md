@@ -182,14 +182,21 @@ Tests verify:
 3. **Configure Frontend API URL:**
    - Update `defaultApiOrigin` in `frontend/js/config.js` to your live Render URL (`https://<your-service>.onrender.com`).
    - Commit and push.
-4. **Deploy Frontend on Vercel:**
-   - Import the same GitHub repository in Vercel.
-   - Framework Preset: **Other**
-   - Root Directory: `frontend` (or leave root with `vercel.json`)
-   - Deploy.
-5. **Update CORS:** Add the exact Vercel URL (e.g. `https://saffron-ember.vercel.app`) to `ALLOWED_ORIGINS` on Render and redeploy.
+4. **Deploy Frontend on Netlify:**
+   - Sign in at [app.netlify.com](https://app.netlify.com) → **Add new site → Import an existing project → GitHub**.
+   - Select `GAVARLAchandu/saffron-ember-food-ordering`.
+   - [`netlify.toml`](netlify.toml) automatically sets:
+     - **Build command:** *(empty — static HTML/CSS/JS)*
+     - **Publish directory:** `frontend`
+   - Click **Deploy site** and copy your Netlify URL (e.g. `https://saffron-ember.netlify.app`).
+5. **Update CORS on Render:**
+   - Go to **Render → your service → Environment**.
+   - Set `ALLOWED_ORIGINS` to your exact Netlify URL (no trailing slash, e.g. `https://saffron-ember.netlify.app`).
+   - Save (Render auto-redeploys).
+
+*(Alternatively, `vercel.json` is also included if you ever prefer deploying the frontend on Vercel.)*
 
 ### Live Deployment URLs *(update after deploying)*
-- **Frontend (Vercel):** `https://YOUR-FRONTEND.vercel.app`
+- **Frontend (Netlify):** `https://YOUR-SITE.netlify.app`
 - **Backend API (Render):** `https://YOUR-BACKEND.onrender.com`
 - **API Docs (Swagger):** `https://YOUR-BACKEND.onrender.com/docs`

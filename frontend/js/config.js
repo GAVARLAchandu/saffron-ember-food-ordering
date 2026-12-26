@@ -16,8 +16,9 @@
     window.location.hostname.endsWith(".loca.lt") ||
     window.location.hostname.endsWith(".ngrok-free.app");
 
-  // After deploying FastAPI to Render, replace the production URL below
-  // with your live Render URL (e.g. "https://saffron-ember-api.onrender.com").
+  // After deploying FastAPI to Render, replace the URL below with your live
+  // Render service URL (NO trailing slash, e.g. "https://saffron-ember-api.onrender.com").
+  // Netlify serves the static frontend; this connects it to Render.
   const defaultApiOrigin = isLocal
     ? "http://127.0.0.1:8000"
     : isSameOriginTunnel
